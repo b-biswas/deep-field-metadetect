@@ -698,11 +698,11 @@ def make_jax_cosmos_field_jitted(
             bulge = bulge.withFlux(band_fluxes_bulge[i])
 
             gal = jax_galsim.Add([bulge, disk])
-            # Apply external shear (for calibration)
-            gal = gal.shear(g1=g1, g2=g2)
             gal = gal.rotate(sampled_angle[i] * jax_galsim.degrees)
             gal = gal.shift(shifts[i, 0], shifts[i, 1])
-
+            # Apply external shear (for calibration)
+            gal = gal.shear(g1=g1, g2=g2)
+            
             galaxy_list.append(gal)
 
         # Combine all galaxies
